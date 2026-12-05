@@ -5,7 +5,22 @@ struct Solution;
 
 impl Solution {
     pub fn move_zeroes(nums: &mut Vec<i32>) {
-        todo!()
+        let mut zeros = 0usize;
+
+        for i in 0..nums.len() {
+            if nums[i] == 0 {
+                zeros += 1;
+                continue;
+            }
+
+            if zeros != 0 {
+                nums[i-zeros] = nums[i];
+            }
+        }
+
+        for i in nums.len()-zeros..nums.len() {
+            nums[i] = 0;
+        }
     }
 }
 
