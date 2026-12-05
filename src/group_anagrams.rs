@@ -1,12 +1,34 @@
 //! 49. Group Anagrams
 //! <https://leetcode.cn/problems/group-anagrams>
 
+use std::collections::HashMap;
+use std::hash::{DefaultHasher, Hash, Hasher};
+
 struct Solution;
 
 impl Solution {
     pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
-        todo!()
+        let mut anagrams_map: HashMap<u64, Vec<String>> = HashMap::new();
+
+        for str in strs {
+            let hash = hash_word(&str);
+            anagrams_map.entry(hash).or_default().push(str);
+        }
+
+        anagrams_map.into_values().collect()
     }
+}
+
+fn hash_word(str: &str) -> u64 {
+    let mut letter_counts: [usize; 26] = [0; 26];
+
+    for b in str.bytes() {
+        letter_counts[(b - b'a') as usize] += 1;
+    }
+
+    let mut hasher = DefaultHasher::new();
+    letter_counts.hash(&mut hasher);
+    hasher.finish()
 }
 
 #[cfg(test)]
@@ -37,7 +59,10 @@ mod tests {
             vec!["nat".to_string(), "tan".to_string()],
             vec!["ate".to_string(), "eat".to_string(), "tea".to_string()],
         ];
-        assert_eq!(normalize(Solution::group_anagrams(strs)), normalize(expected));
+        assert_eq!(
+            normalize(Solution::group_anagrams(strs)),
+            normalize(expected)
+        );
     }
 
     #[test]
@@ -47,7 +72,10 @@ mod tests {
         // any order accepted
         let strs = vec!["".to_string()];
         let expected = vec![vec!["".to_string()]];
-        assert_eq!(normalize(Solution::group_anagrams(strs)), normalize(expected));
+        assert_eq!(
+            normalize(Solution::group_anagrams(strs)),
+            normalize(expected)
+        );
     }
 
     #[test]
@@ -57,6 +85,9 @@ mod tests {
         // any order accepted
         let strs = vec!["a".to_string()];
         let expected = vec![vec!["a".to_string()]];
-        assert_eq!(normalize(Solution::group_anagrams(strs)), normalize(expected));
+        assert_eq!(
+            normalize(Solution::group_anagrams(strs)),
+            normalize(expected)
+        );
     }
 }
