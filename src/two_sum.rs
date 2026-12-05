@@ -7,25 +7,38 @@ impl Solution {
     pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
         assert!(nums.len() >= 2);
         let mut nums: Vec<(usize, i32)> = nums.into_iter().enumerate().collect();
+        nums.sort_unstable();
 
-        let mut front: usize = 0;
-        let mut back = nums.len() - 1;
+        let mut min = nums[0].1;
+        let mut max = min;
 
-        while front + 1 < back {
-            if nums[front].1 + nums[back].1 == target {
-                break;
+        for (_, num) in nums.iter() {
+            if *num > max {
+                max = *num;
             }
-
-            if nums[front + 1].1 - nums[front].1 > nums[back].1 - nums[back - 1].1 {
-                back -= 1;
-            } else {
-                front += 1;
+            if *num < min {
+                min = *num;
             }
         }
 
-        assert!(nums[front].1 + nums[back].1 == target);
+        let valid_nums: Vec<(usize, i32)> = nums
+            .into_iter()
+            .filter(|e| e.1 + max >= target || e.1 + min <= target)
+            .collect();
 
-        vec![nums[front].0 as i32, nums[back].0 as i32]
+        for (idx_a, num_a) in valid_nums.iter() {
+            for (idx_b, num_b) in valid_nums.iter() {
+                if idx_a == idx_b {
+                    continue;
+                }
+
+                if *num_a + *num_b == target {
+                    return vec![*idx_a as i32, *idx_b as i32];
+                }
+            }
+        }
+
+        unreachable!();
     }
 }
 
@@ -61,5 +74,12 @@ mod tests {
         let mut answer = Solution::two_sum(vec![3, 3], 6);
         answer.sort();
         assert_eq!(answer, vec![0, 1]);
+    }
+
+    #[test]
+    fn example_4() {
+        let mut answer = Solution::two_sum(vec![2, 5, 5, 11], 10);
+        answer.sort();
+        assert_eq!(answer, vec![1, 2]);
     }
 }
