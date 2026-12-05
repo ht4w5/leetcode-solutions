@@ -1,41 +1,22 @@
 //! 1. Two Sum
 //! <https://leetcode.cn/problems/two-sum/>
 
+use std::collections::HashMap;
+
 struct Solution;
 
 impl Solution {
     pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
         assert!(nums.len() >= 2);
-        let mut nums: Vec<(usize, i32)> = nums.into_iter().enumerate().collect();
-        nums.sort_unstable();
+        
+        let mut expect_map: HashMap<i32, usize> = HashMap::with_capacity(nums.len());
 
-        let mut min = nums[0].1;
-        let mut max = min;
-
-        for (_, num) in nums.iter() {
-            if *num > max {
-                max = *num;
+        for (idx, num) in nums.iter().enumerate() {
+            if let Some(expect) = expect_map.get(num) {
+                return vec![idx as i32, *expect as i32];
             }
-            if *num < min {
-                min = *num;
-            }
-        }
 
-        let valid_nums: Vec<(usize, i32)> = nums
-            .into_iter()
-            .filter(|e| e.1 + max >= target || e.1 + min <= target)
-            .collect();
-
-        for (idx_a, num_a) in valid_nums.iter() {
-            for (idx_b, num_b) in valid_nums.iter() {
-                if idx_a == idx_b {
-                    continue;
-                }
-
-                if *num_a + *num_b == target {
-                    return vec![*idx_a as i32, *idx_b as i32];
-                }
-            }
+            expect_map.insert(target-*num, idx);
         }
 
         unreachable!();
