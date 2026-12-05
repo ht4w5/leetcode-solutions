@@ -3,32 +3,32 @@
 
 struct Solution;
 
-use std::collections::HashMap;
+use std::collections::HashSet;
 
 impl Solution {
     pub fn longest_consecutive(nums: Vec<i32>) -> i32 {
-        // Number -> sequence length.
-        let mut len_map: HashMap<i32, usize> = HashMap::new();
-        let mut best = 0usize;
+        let nums = nums.into_iter().collect::<HashSet<i32>>();
 
-        for num in nums {
-            if len_map.contains_key(&num) {
+        let mut max_len = 0i32;
+
+        for num in nums.iter() {
+            if nums.contains(&(num - 1)) {
                 continue;
             }
 
-            let left_len = len_map.get(&(num - 1)).copied().unwrap_or(0);
-            let right_len = len_map.get(&(num + 1)).copied().unwrap_or(0);
+            let mut len = 0i32;
+            while nums.contains(&(*num + len)) {
+                len += 1;
+            }
 
-            let total_len = left_len + right_len + 1;
+            max_len = max_len.max(len);
 
-            // Update fringe.
-            len_map.insert(num, total_len); // Just to occupy the spot.
-            len_map.insert(num - left_len as i32, total_len);
-            len_map.insert(num + right_len as i32, total_len);
-            best = best.max(total_len);
+            if max_len >= nums.len() as i32 / 2 {
+                return max_len;
+            }
         }
 
-        best as i32
+        max_len
     }
 }
 
