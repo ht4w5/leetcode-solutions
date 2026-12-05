@@ -5,7 +5,27 @@ struct Solution;
 
 impl Solution {
     pub fn two_sum(nums: Vec<i32>, target: i32) -> Vec<i32> {
-        todo!()
+        assert!(nums.len() >= 2);
+        let mut nums: Vec<(usize, i32)> = nums.into_iter().enumerate().collect();
+
+        let mut front: usize = 0;
+        let mut back = nums.len() - 1;
+
+        while front + 1 < back {
+            if nums[front].1 + nums[back].1 == target {
+                break;
+            }
+
+            if nums[front + 1].1 - nums[front].1 > nums[back].1 - nums[back - 1].1 {
+                back -= 1;
+            } else {
+                front += 1;
+            }
+        }
+
+        assert!(nums[front].1 + nums[back].1 == target);
+
+        vec![nums[front].0 as i32, nums[back].0 as i32]
     }
 }
 
