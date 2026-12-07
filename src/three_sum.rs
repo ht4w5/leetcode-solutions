@@ -3,33 +3,44 @@
 
 struct Solution;
 
-use std::{
-    collections::{HashMap, hash_map::Entry}, vec,
-};
+use std::vec;
 
 impl Solution {
     pub fn three_sum(nums: Vec<i32>) -> Vec<Vec<i32>> {
         assert!(3 <= nums.len() && nums.len() <= 3000);
 
+        let mut nums = nums.clone();
+        nums.sort_unstable();
         let mut result: Vec<Vec<i32>> = Vec::new();
 
-        for i in 0..nums.len() - 2 {
+        for i in 0..nums.len() {
             let a = &nums[i];
-            let sub_nums = &nums[i + 1..];
-            let mut expect_map: HashMap<i32, i32> = HashMap::with_capacity(sub_nums.len());
+            if i > 0 && *a == nums[i - 1] {
+                continue;
+            }
 
-            for b in sub_nums.iter() {
-                if let Entry::Occupied(e) = expect_map.entry(*b) {
-                    result.push(vec![*a, *b, *e.get()]);
-                } else {
-                    expect_map.insert(-*b - *a, *b);
+            let mut right_idx = nums.len() - 1;
+
+            for left_idx in i + 1..nums.len() {
+                let b = &nums[left_idx];
+                if left_idx > i + 1 && *b == nums[left_idx - 1] {
+                    continue;
+                }
+
+                while left_idx < right_idx && nums[left_idx] + nums[right_idx] > -*a {
+                    right_idx -= 1;
+                }
+
+                if left_idx == right_idx {
+                    break;
+                }
+
+                if nums[left_idx] + nums[right_idx] == -*a {
+                    result.push(vec![*a, nums[left_idx], nums[right_idx]]);
                 }
             }
         }
 
-        result.iter_mut().for_each(|e| e.sort_unstable());
-        result.sort_unstable();
-        result.dedup();
         result
     }
 }
