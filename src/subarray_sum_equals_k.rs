@@ -3,33 +3,26 @@
 
 struct Solution;
 
+use std::collections::HashMap;
+
 impl Solution {
     pub fn subarray_sum(nums: Vec<i32>, k: i32) -> i32 {
-        assert!(nums.len() >= 1);
-        let mut pfx_sum = Vec::with_capacity(nums.len());
-        let mut answer = 0i32;
+        assert!(1 <= nums.len());
+
+        // Prefix sum -> count.
+        let mut pfx_map = HashMap::new();
+        pfx_map.insert(0, 1);
 
         let mut sum = 0i32;
+        let mut ans = 0i32;
+
         for n in nums.iter() {
             sum += *n;
-            pfx_sum.push(sum);
-
-            if sum == k {
-                answer += 1;
-            }
+            ans += pfx_map.get(&(sum - k)).copied().unwrap_or(0);
+            *pfx_map.entry(sum).or_insert(0) += 1;
         }
 
-        let mut delta = 0i32;
-        for i in 0..nums.len() - 1 {
-            delta -= nums[i];
-            for j in i + 1..pfx_sum.len() {
-                if pfx_sum[j] + delta == k {
-                    answer += 1;
-                }
-            }
-        }
-
-        answer
+        ans
     }
 }
 
