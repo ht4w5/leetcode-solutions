@@ -3,9 +3,34 @@
 
 struct Solution;
 
+use std::{
+    collections::{HashMap, hash_map::Entry}, vec,
+};
+
 impl Solution {
     pub fn three_sum(nums: Vec<i32>) -> Vec<Vec<i32>> {
-        todo!()
+        assert!(3 <= nums.len() && nums.len() <= 3000);
+
+        let mut result: Vec<Vec<i32>> = Vec::new();
+
+        for i in 0..nums.len() - 2 {
+            let a = &nums[i];
+            let sub_nums = &nums[i + 1..];
+            let mut expect_map: HashMap<i32, i32> = HashMap::with_capacity(sub_nums.len());
+
+            for b in sub_nums.iter() {
+                if let Entry::Occupied(e) = expect_map.entry(*b) {
+                    result.push(vec![*a, *b, *e.get()]);
+                } else {
+                    expect_map.insert(-*b - *a, *b);
+                }
+            }
+        }
+
+        result.iter_mut().for_each(|e| e.sort_unstable());
+        result.sort_unstable();
+        result.dedup();
+        result
     }
 }
 
