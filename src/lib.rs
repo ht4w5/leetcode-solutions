@@ -4,6 +4,7 @@ mod group_anagrams;
 mod longest_consecutive_sequence;
 mod longest_substring_without_repeating_characters;
 mod move_zeroes;
+mod sliding_window_maximum;
 mod subarray_sum_equals_k;
 mod three_sum;
 mod trapping_rain_water;
