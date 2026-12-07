@@ -3,11 +3,11 @@
 
 struct Solution;
 
-use std::collections::{HashSet, VecDeque};
+use std::collections::VecDeque;
 
 impl Solution {
     pub fn length_of_longest_substring(s: String) -> i32 {
-        let mut char_set: HashSet<u8> = HashSet::new();
+        let mut char_set = vec![false; 256];
         let mut window: VecDeque<u8> = VecDeque::new();
 
         let mut max_len = 0usize;
@@ -19,10 +19,15 @@ impl Solution {
                 State::Grow => {
                     if let Some(c) = it.next() {
                         window.push_back(c);
-                        if !char_set.insert(c) {
+                        if char_set[c as usize] {
                             dupe_char = c;
                             state = State::Shrink;
                             max_len = max_len.max(window.len() - 1);
+                            if max_len >= 256 {
+                                return max_len as i32;
+                            }
+                        } else {
+                            char_set[c as usize] = true;
                         }
                     } else {
                         max_len = max_len.max(window.len());
@@ -35,7 +40,7 @@ impl Solution {
                             state = State::Grow;
                             break;
                         } else {
-                            char_set.remove(&evicted);
+                            char_set[evicted as usize] = false;
                         }
                     } else {
                         state = State::Grow;
