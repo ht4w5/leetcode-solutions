@@ -9,16 +9,15 @@ From a pasted LeetCode exercise produce a compile-ready skeleton: the problem's 
 
 ## Steps
 
-1. **Get the exercise.** A pasted exercise is ready as-is. From a problem URL, fetch the problem from the matching host's GraphQL endpoint:
+1. **Get the exercise.** A pasted exercise is ready as-is. From a problem URL, fetch from leetcode.com's GraphQL endpoint — a leetcode.cn link names the same slug there:
 
    ```bash
-   host="https://leetcode.cn"  # match the URL's host
-   slug="two-sum"              # the URL's last path segment
-   curl -sS "$host/graphql/" -H 'Content-Type: application/json' --data \
-     "{\"query\":\"query q(\$s: String!) { question(titleSlug: \$s) { questionFrontendId title translatedTitle content translatedContent codeSnippets { langSlug code } sampleTestCase } }\",\"variables\":{\"titleSlug\":\"$slug\"}}"
+   slug="two-sum"  # the URL's last path segment
+   curl -sS "https://leetcode.com/graphql/" -H 'Content-Type: application/json' --data-raw \
+     "{\"query\":\"{ question(titleSlug: \\\"$slug\\\") { questionFrontendId title content codeSnippets { langSlug code } sampleTestCase } }\"}"
    ```
 
-   From the JSON take `questionFrontendId` (number), `title` (plus `translatedTitle` when the statement is in Chinese), the `rust` entry of `codeSnippets` (the exact signature), and the examples out of the `translatedContent`/`content` HTML. If the fetch fails, ask the user to paste the exercise.
+   From the JSON take `questionFrontendId` (number), `title`, the `rust` entry of `codeSnippets` (the exact signature), and the examples out of the `content` HTML. If the fetch fails, ask the user to paste the exercise.
    Done when the number, title, signature, and every example's input values and output value are in hand.
 
 2. **Create `src/{slug}.rs`.** `slug` is the URL's last path segment with `-` written `_` (the snake_case title when the exercise was pasted). When the file already exists, report it and stop — the problem is already scaffolded:
@@ -50,11 +49,13 @@ From a pasted LeetCode exercise produce a compile-ready skeleton: the problem's 
 
    - One `example_N` test per example in the paste, named after its number there, with the original `Input:`/`Output:` lines kept as comments directly above the assertion.
    - The signature stays exactly as LeetCode states it; the body is `todo!()`.
-   - Match the doc comment to the pasted number, title, and URL.
+   - Match the doc comment to the number and title; the URL is always `https://leetcode.com/problems/{slug}/`.
 
 3. **Wire the module.** Add `mod {slug};` to `src/lib.rs`, creating the file when missing, keeping the list sorted by module name.
 
 4. **Verify red.** `cargo test {slug}` compiles, and each example fails only with `not yet implemented`. Fix translation mistakes until that is the case; the expected outputs stay exactly as pasted. Unused-parameter warnings are expected before the solution is written.
+
+5. **Commit.** Commit `src/{slug}.rs` and the `src/lib.rs` wiring as `chore: add {slug}`, matching the repo's scaffold commits.
 
 ## Literal translation
 
