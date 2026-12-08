@@ -3,6 +3,7 @@ mod find_all_anagrams_in_a_string;
 mod group_anagrams;
 mod longest_consecutive_sequence;
 mod longest_substring_without_repeating_characters;
+mod minimum_window_substring;
 mod move_zeroes;
 mod sliding_window_maximum;
 mod subarray_sum_equals_k;
