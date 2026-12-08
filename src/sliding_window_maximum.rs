@@ -3,9 +3,29 @@
 
 struct Solution;
 
+use std::collections::VecDeque;
+
 impl Solution {
     pub fn max_sliding_window(nums: Vec<i32>, k: i32) -> Vec<i32> {
-        todo!()
+        assert!(1 <= k && k as usize <= nums.len());
+        let mut window: VecDeque<usize> = VecDeque::new();
+        let mut ans = Vec::with_capacity(nums.len() - k as usize + 1);
+
+        for i in 0..k as usize {
+            while let Some(_) = window.pop_back_if(|x| nums[*x] <= nums[i]) {}
+            window.push_back(i);
+        }
+
+        ans.push(nums[*window.front().unwrap()]);
+
+        for i in k as usize..nums.len() {
+            while let Some(_) = window.pop_back_if(|x| nums[*x] <= nums[i]) {}
+            window.push_back(i);
+            while let Some(_) = window.pop_front_if(|x| *x <= i - k as usize) {}
+            ans.push(nums[*window.front().unwrap()]);
+        }
+
+        ans
     }
 }
 
