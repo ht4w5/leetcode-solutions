@@ -6,17 +6,19 @@ struct Solution;
 impl Solution {
     pub fn max_sub_array(nums: Vec<i32>) -> i32 {
         assert!(1 <= nums.len());
-        // esum[n] = max sum of sub-array ending at n.
-        let mut esum = vec![0i32; nums.len()];
-        // esum[n] = max(esum[n-1], nums[n]).
-        // esum[0] = nums[0].
-        esum[0] = nums[0];
+        
+        let mut min_pfx_sum = 0i32;
+        let mut max_sum = nums[0];
 
-        for i in 1..nums.len() {
-            esum[i] = nums[i].max(esum[i - 1] + nums[i]);
+        let mut pfx_sum = 0i32;
+        for i in 0..nums.len() {
+            let n = nums[i];
+            pfx_sum += n;
+            max_sum = max_sum.max(pfx_sum - min_pfx_sum);
+            min_pfx_sum = min_pfx_sum.min(pfx_sum);
         }
 
-        *esum.iter().max().unwrap()
+        max_sum
     }
 }
 
