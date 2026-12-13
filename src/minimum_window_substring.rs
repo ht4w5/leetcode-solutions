@@ -73,7 +73,9 @@ impl Solution {
                             if back - (front - 1) < best_back - best_front {
                                 best_back = back;
                                 best_front = front - 1;
-                                eprintln!("found local best substring at s[{best_front}..{best_back}]");
+                                eprintln!(
+                                    "found local best substring at s[{best_front}..{best_back}]"
+                                );
                             }
                             continue;
                         }
@@ -99,6 +101,7 @@ enum State {
 }
 
 struct WindowFingerprint {
+    unsatisfied_cnt: usize,
     lowercase: [isize; 26],
     uppercase: [isize; 26],
 }
@@ -106,6 +109,7 @@ struct WindowFingerprint {
 impl WindowFingerprint {
     fn new() -> Self {
         Self {
+            unsatisfied_cnt: 0,
             lowercase: [0isize; 26],
             uppercase: [0isize; 26],
         }
@@ -120,26 +124,22 @@ impl WindowFingerprint {
     }
 
     fn satisfied(&self) -> bool {
-        for &n in self.lowercase.iter() {
-            if n > 0 {
-                return false;
-            }
-        }
-        for &n in self.uppercase.iter() {
-            if n > 0 {
-                return false;
-            }
-        }
-        true
+        self.unsatisfied_cnt == 0
     }
 
     fn increment(&mut self, ch: u8) {
         if ch.is_ascii_lowercase() {
             let idx = (ch - b'a') as usize;
             self.lowercase[idx] += 1;
+            if self.lowercase[idx] == 1 {
+                self.unsatisfied_cnt += 1;
+            }
         } else {
             let idx = (ch - b'A') as usize;
-            self.uppercase[idx] += 1
+            self.uppercase[idx] += 1;
+            if self.uppercase[idx] == 1 {
+                self.unsatisfied_cnt += 1;
+            }
         }
     }
 
@@ -147,9 +147,15 @@ impl WindowFingerprint {
         if ch.is_ascii_lowercase() {
             let idx = (ch - b'a') as usize;
             self.lowercase[idx] -= 1;
+            if self.lowercase[idx] == 0 {
+                self.unsatisfied_cnt -= 1;
+            }
         } else {
             let idx = (ch - b'A') as usize;
-            self.uppercase[idx] -= 1
+            self.uppercase[idx] -= 1;
+            if self.uppercase[idx] == 0 {
+                self.unsatisfied_cnt -= 1;
+            }
         }
     }
 }
