@@ -1,44 +1,16 @@
 //! 76. Minimum Window Substring
 //! <https://leetcode.com/problems/minimum-window-substring/>
 
-use std::collections::{HashSet, VecDeque};
-
 struct Solution;
+
+use std::collections::{HashSet, VecDeque};
 
 impl Solution {
     pub fn min_window(s: String, t: String) -> String {
-        // Pre-process s.
         let s = s.into_bytes();
-
-        let mut t_charset: HashSet<u8> = HashSet::new();
-        for ch in t.bytes() {
-            t_charset.insert(ch);
-        }
-
-        let mut s_start = 0usize;
-        let mut s_end: usize = 0usize;
-        for (i, ch) in s.iter().enumerate() {
-            if t_charset.contains(ch) {
-                s_start = i;
-                break;
-            }
-        }
-
-        for (i, ch) in s.iter().enumerate().rev() {
-            if t_charset.contains(ch) {
-                s_end = i + 1;
-                break;
-            }
-        }
-
-        eprintln!("s trimmed to s[{s_start}..{s_end}]");
-        let s_trimmed = &s[s_start..s_end];
-
         // Fingerprint t.
         let mut tfp = WindowFingerprint::from_str(&t);
-        let mut window: VecDeque<u8> = VecDeque::new();
         let mut state = State::Grow;
-        let mut it = s_trimmed.iter().copied();
 
         let mut front = 0usize;
         let mut back = 0usize;
@@ -47,25 +19,21 @@ impl Solution {
         loop {
             match state {
                 State::Grow => {
-                    eprintln!("growing window");
-                    if let Some(ch) = it.next() {
+                    if back < s.len() {
+                        let ch = s[back];
                         back += 1;
-                        window.push_back(ch);
                         tfp.decrement(ch);
                         if tfp.satisfied() {
-                            eprintln!("found satisfied substring at s[{front}..{back}]");
                             state = State::Shrink;
                             continue;
                         }
                     } else {
-                        eprintln!("scan end");
-                        eprintln!();
                         break;
                     }
                 }
                 State::Shrink => {
-                    eprintln!("shrinking window");
-                    if let Some(ch) = window.pop_front() {
+                    if front < back {
+                        let ch = s[front];
                         front += 1;
                         tfp.increment(ch);
                         if !tfp.satisfied() {
@@ -73,9 +41,6 @@ impl Solution {
                             if back - (front - 1) < best_back - best_front {
                                 best_back = back;
                                 best_front = front - 1;
-                                eprintln!(
-                                    "found local best substring at s[{best_front}..{best_back}]"
-                                );
                             }
                             continue;
                         }
@@ -91,7 +56,7 @@ impl Solution {
             best_back = 0;
         }
 
-        String::from(std::str::from_utf8(&s_trimmed[best_front..best_back]).unwrap())
+        String::from(std::str::from_utf8(&s[best_front..best_back]).unwrap())
     }
 }
 
