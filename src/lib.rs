@@ -7,6 +7,7 @@ mod maximum_subarray;
 mod merge_intervals;
 mod minimum_window_substring;
 mod move_zeroes;
+mod rotate_array;
 mod sliding_window_maximum;
 mod subarray_sum_equals_k;
 mod three_sum;
