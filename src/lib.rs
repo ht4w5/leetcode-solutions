@@ -10,6 +10,7 @@ mod minimum_window_substring;
 mod move_zeroes;
 mod product_of_array_except_self;
 mod rotate_array;
+mod set_matrix_zeroes;
 mod sliding_window_maximum;
 mod subarray_sum_equals_k;
 mod three_sum;
