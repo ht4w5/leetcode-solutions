@@ -1,25 +1,33 @@
 //! 56. Merge Intervals
 //! <https://leetcode.com/problems/merge-intervals/>
 
-use std::collections::{BTreeMap, btree_map::Entry};
-
 struct Solution;
 
 impl Solution {
     pub fn merge(intervals: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-        let mut edges: BTreeMap<i32, Direction> = BTreeMap::new();
+        assert!(1 <= intervals.len());
+        let mut edges = Vec::with_capacity(intervals.len() * 2);
 
-        for iv in intervals.iter() {
-            match edges.entry(iv[0]) {
-                Entry::Occupied(o) => {
-                    if 
-                },
-                Entry::Vacant(o) => {
-
-                }
-            }
-            
+        for (i, iv) in intervals.iter().enumerate() {
+            assert!(iv.len() == 2);
+            edges.push(Edge {
+                value: iv[0],
+                dir: Direction::Left,
+                metric: i,
+            });
+            edges.push(Edge {
+                value: iv[1],
+                dir: Direction::Right,
+                metric: i,
+            });
         }
+
+        edges.sort_unstable();
+
+        // for e in edges.iter() {
+        //     eprint!("{e:?},");
+        //     eprintln!();
+        // }
 
         let mut stack: Vec<Edge> = Vec::new();
         let mut state = State::BetweenIntervals;
@@ -37,23 +45,20 @@ impl Solution {
                     } else {
                         break;
                     }
-                },
+                }
                 State::InInterval => {
-                    if let Some(e) = it.next() {
-                        match e.dir {
-                            Direction::Left => {
-                                stack.push(e);
-                            }
-                            Direction::Right => {
-                                let poped = stack.pop().unwrap();
-                                if stack.is_empty() {
-                                    merged.push(vec![poped.value, e.value]);
-                                }
+                    let e = it.next().unwrap();
+                    match e.dir {
+                        Direction::Left => {
+                            stack.push(e);
+                        }
+                        Direction::Right => {
+                            let poped = stack.pop().unwrap();
+                            if stack.is_empty() {
+                                merged.push(vec![poped.value, e.value]);
                                 state = State::BetweenIntervals;
                             }
                         }
-                    } else {
-                        unreachable!();
                     }
                 }
             }
@@ -68,14 +73,17 @@ enum State {
     BetweenIntervals,
 }
 
+#[derive(PartialEq, Eq, Clone, Copy, PartialOrd, Ord, Debug)]
 enum Direction {
     Left,
     Right,
 }
 
+#[derive(PartialEq, Eq, PartialOrd, Ord, Debug)]
 struct Edge {
     value: i32,
     dir: Direction,
+    metric: usize,
 }
 
 #[cfg(test)]
@@ -109,6 +117,14 @@ mod tests {
         assert_eq!(
             Solution::merge(vec![vec![4, 7], vec![1, 4]]),
             vec![vec![1, 7]]
+        );
+    }
+
+    #[test]
+    fn example_4() {
+        assert_eq!(
+            Solution::merge(vec![vec![1, 4], vec![1, 5]]),
+            vec![vec![1, 5]]
         );
     }
 }
