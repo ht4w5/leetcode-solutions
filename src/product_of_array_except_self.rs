@@ -5,7 +5,23 @@ struct Solution;
 
 impl Solution {
     pub fn product_except_self(nums: Vec<i32>) -> Vec<i32> {
-        todo!()
+        let mut pfx_prods = vec![0i32; nums.len() + 1];
+
+        let mut pfx_prod = 1i32;
+        pfx_prods[0] = 1;
+        for (i, n) in nums.iter().copied().enumerate() {
+            pfx_prod *= n;
+            pfx_prods[i + 1] = pfx_prod;
+        }
+
+        let mut sfx_prod = 1i32;
+        for (i, n) in nums.iter().copied().enumerate().rev() {
+            pfx_prods[i + 1] = sfx_prod * pfx_prods[i];
+            sfx_prod *= n;
+        }
+
+        pfx_prods.drain(..1);
+        pfx_prods
     }
 }
 
