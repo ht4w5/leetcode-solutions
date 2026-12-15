@@ -5,85 +5,29 @@ struct Solution;
 
 impl Solution {
     pub fn merge(intervals: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-        assert!(1 <= intervals.len());
-        let mut edges = Vec::with_capacity(intervals.len() * 2);
+        let mut intervals = intervals;
 
-        for (i, iv) in intervals.iter().enumerate() {
-            assert!(iv.len() == 2);
-            edges.push(Edge {
-                value: iv[0],
-                dir: Direction::Left,
-                metric: i,
-            });
-            edges.push(Edge {
-                value: iv[1],
-                dir: Direction::Right,
-                metric: i,
-            });
-        }
+        intervals.sort_unstable_by_key(|e| e[0]);
 
-        edges.sort_unstable();
-
-        // for e in edges.iter() {
-        //     eprint!("{e:?},");
-        //     eprintln!();
-        // }
-
-        let mut stack: Vec<Edge> = Vec::new();
-        let mut state = State::BetweenIntervals;
-        let mut it = edges.into_iter();
         let mut merged: Vec<Vec<i32>> = Vec::new();
+        let mut it = intervals.into_iter();
 
-        loop {
-            match state {
-                State::BetweenIntervals => {
-                    if let Some(e) = it.next() {
-                        assert!(stack.is_empty());
-                        assert!(matches!(e.dir, Direction::Left));
-                        stack.push(e);
-                        state = State::InInterval;
-                    } else {
-                        break;
-                    }
-                }
-                State::InInterval => {
-                    let e = it.next().unwrap();
-                    match e.dir {
-                        Direction::Left => {
-                            stack.push(e);
-                        }
-                        Direction::Right => {
-                            let poped = stack.pop().unwrap();
-                            if stack.is_empty() {
-                                merged.push(vec![poped.value, e.value]);
-                                state = State::BetweenIntervals;
-                            }
-                        }
-                    }
-                }
+        merged.push(it.next().unwrap());
+
+        while let Some(e) = it.next() {
+            let last = merged.last_mut().unwrap();
+
+            if e[1] < last[1] {
+                continue;
+            } else if e[0] > last[1] {
+                merged.push(e);
+            } else {
+                *last = vec![last[0], e[1]];
             }
         }
 
         merged
     }
-}
-
-enum State {
-    InInterval,
-    BetweenIntervals,
-}
-
-#[derive(PartialEq, Eq, Clone, Copy, PartialOrd, Ord, Debug)]
-enum Direction {
-    Left,
-    Right,
-}
-
-#[derive(PartialEq, Eq, PartialOrd, Ord, Debug)]
-struct Edge {
-    value: i32,
-    dir: Direction,
-    metric: usize,
 }
 
 #[cfg(test)]
