@@ -7,41 +7,24 @@ impl Solution {
     pub fn first_missing_positive(nums: Vec<i32>) -> i32 {
         let mut nums = nums;
 
-        // Unmark all.
-        for n in nums.iter_mut() {
-            if *n < 1 {
-                *n = i32::MAX;
+        for i in 0..nums.len() {
+            loop {
+                let n = nums[i];
+                if n > 0 && n <= nums.len() as i32 && nums[n as usize - 1] != n {
+                    nums.swap(n as usize - 1, i);
+                } else {
+                    break;
+                }
             }
         }
 
         for i in 0..nums.len() {
-            let n = i32_unmark(nums[i]);
-            if n > nums.len() as i32 {
-                continue;
-            }
-
-            i32_mark(&mut nums[n as usize - 1]);
-        }
-
-        for (i, n) in nums.iter().enumerate() {
-            if !i32_is_marked(n) {
+            if nums[i] != i as i32 + 1 {
                 return i as i32 + 1;
             }
         }
-        return nums.len() as i32 + 1;
+        nums.len() as i32 + 1
     }
-}
-
-fn i32_is_marked(n: &i32) -> bool {
-    *n < 0
-}
-
-fn i32_mark(n: &mut i32) {
-    *n |= i32::MIN;
-}
-
-fn i32_unmark(n: i32) -> i32 {
-    n & !i32::MIN
 }
 
 #[cfg(test)]
