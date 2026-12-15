@@ -6,15 +6,28 @@ struct Solution;
 impl Solution {
     pub fn rotate(nums: &mut Vec<i32>, k: i32) {
         let k = k as usize % nums.len();
+        let steps = gcd(nums.len(), k);
 
-        nums.reverse();
-
-        let pfx = &mut nums[..k];
-        pfx.reverse();
-
-        let sfx = &mut nums[k..];
-        sfx.reverse();
+        for start in 0..steps {
+            let mut i = start;
+            let mut buf = nums[start];
+            loop {
+                let next = (i + k) % nums.len();
+                std::mem::swap(&mut buf, &mut nums[next]);
+                if next == start {
+                    break;
+                }
+                i = next;
+            }
+        }
     }
+}
+
+fn gcd(mut a:usize, mut b:usize) -> usize {
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    a
 }
 
 #[cfg(test)]
