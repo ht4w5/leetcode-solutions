@@ -10,6 +10,7 @@ mod minimum_window_substring;
 mod move_zeroes;
 mod product_of_array_except_self;
 mod rotate_array;
+mod rotate_image;
 mod set_matrix_zeroes;
 mod sliding_window_maximum;
 mod spiral_matrix;
