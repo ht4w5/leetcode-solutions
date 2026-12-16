@@ -1,6 +1,6 @@
 ---
 name: new-solution
-description: Scaffold a LeetCode solution skeleton with one failing test per example: Rust by default, Go when LeetCode has no Rust snippet for the problem. Given a pasted exercise or a leetcode.com / leetcode.cn URL. Use when the user pastes a LeetCode exercise, shares a LeetCode problem link, or asks to start a new problem in this repo.
+description: Scaffold a LeetCode solution skeleton with one failing test per example — Rust by default, Go when LeetCode has no Rust snippet. Use when the user pastes a LeetCode exercise, shares a leetcode.com / leetcode.cn problem link, or asks to start a new problem in this repo.
 ---
 
 # New solution scaffold
