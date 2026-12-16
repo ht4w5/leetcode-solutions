@@ -8,6 +8,7 @@ mod maximum_subarray;
 mod merge_intervals;
 mod minimum_window_substring;
 mod move_zeroes;
+mod palindrome_linked_list;
 mod product_of_array_except_self;
 mod reverse_linked_list;
 mod rotate_array;
