@@ -9,6 +9,7 @@ mod merge_intervals;
 mod minimum_window_substring;
 mod move_zeroes;
 mod product_of_array_except_self;
+mod reverse_linked_list;
 mod rotate_array;
 mod rotate_image;
 mod search_a_2d_matrix_ii;
