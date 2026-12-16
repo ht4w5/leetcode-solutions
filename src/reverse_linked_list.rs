@@ -18,17 +18,16 @@ struct Solution;
 
 impl Solution {
     pub fn reverse_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-        let mut next = head;
-        let mut prev: Option<Box<ListNode>> = None;
-        loop {
-            if let Some(mut n) = next {
-                next = n.next;
-                n.next = prev;
-                prev = Some(n);
+        fn reverse(head: Option<Box<ListNode>>, pfx: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+            if let Some(mut this) = head {
+                let next = this.next.take();   
+                this.next = pfx;
+                reverse(next, Some(this))
             } else {
-                break prev;
+                pfx
             }
         }
+        reverse(head, None)
     }
 }
 
