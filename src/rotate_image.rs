@@ -5,7 +5,30 @@ struct Solution;
 
 impl Solution {
     pub fn rotate(matrix: &mut Vec<Vec<i32>>) {
-        todo!()
+        let n = matrix.len();
+        assert!(1 <= n);
+        assert!(matrix[0].len() == n);
+
+        let mut margin = 0usize;
+
+        loop {
+            let w = n - 2 * margin;
+            if w <= 1 {
+                break;
+            }
+
+            for i in 0..w - 1 {
+                let l = margin;
+                let h = margin + w - 1;
+                let mut buf = matrix[l][l + i];
+                std::mem::swap(&mut buf, &mut matrix[l + i][h]);
+                std::mem::swap(&mut buf, &mut matrix[h][h - i]);
+                std::mem::swap(&mut buf, &mut matrix[h - i][l]);
+                matrix[l][l + i] = buf;
+            }
+
+            margin += 1;
+        }
     }
 }
 
