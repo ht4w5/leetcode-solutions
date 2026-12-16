@@ -11,6 +11,7 @@ mod move_zeroes;
 mod product_of_array_except_self;
 mod rotate_array;
 mod rotate_image;
+mod search_a_2d_matrix_ii;
 mod set_matrix_zeroes;
 mod sliding_window_maximum;
 mod spiral_matrix;
