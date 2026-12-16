@@ -1,4 +1,4 @@
-package leetcode
+package intersection_of_two_linked_lists
 
 import "testing"
 
