@@ -1,6 +1,6 @@
 ---
 name: new-solution
-description: Scaffold a Rust solution file for a LeetCode problem given as a pasted exercise or a leetcode.com / leetcode.cn URL, translating the examples into failing tests. Use when the user pastes a LeetCode exercise, shares a LeetCode problem link, or asks to start a new problem in this repo.
+description: Scaffold a LeetCode solution skeleton with one failing test per example: Rust by default, Go when LeetCode has no Rust snippet for the problem. Given a pasted exercise or a leetcode.com / leetcode.cn URL. Use when the user pastes a LeetCode exercise, shares a LeetCode problem link, or asks to start a new problem in this repo.
 ---
 
 # New solution scaffold
@@ -17,7 +17,7 @@ From a pasted LeetCode exercise produce a compile-ready skeleton: the problem's 
      "{\"query\":\"{ question(titleSlug: \\\"$slug\\\") { questionFrontendId title content codeSnippets { langSlug code } sampleTestCase } }\"}"
    ```
 
-   From the JSON take `questionFrontendId` (number), `title`, the `rust` entry of `codeSnippets` (the exact signature), and the examples out of the `content` HTML. If the fetch fails, ask the user to paste the exercise.
+   From the JSON take `questionFrontendId` (number), `title`, the `rust` entry of `codeSnippets` (the exact signature), and the examples out of the `content` HTML. Some problems ship no `rust` snippet at all — for those, take the `golang` entry and scaffold in Go per [`references/go.md`](references/go.md), which restates steps 2–5. If the fetch fails, ask the user to paste the exercise.
    Done when the number, title, signature, and every example's input values and output value are in hand.
 
 2. **Create `src/{slug}.rs`.** `slug` is the URL's last path segment with `-` written `_` (the snake_case title when the exercise was pasted). When the file already exists, report it and stop — the problem is already scaffolded:
