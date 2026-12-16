@@ -18,7 +18,17 @@ struct Solution;
 
 impl Solution {
     pub fn reverse_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-        todo!()
+        let mut next = head;
+        let mut prev: Option<Box<ListNode>> = None;
+        loop {
+            if let Some(mut n) = next {
+                next = n.next;
+                n.next = prev;
+                prev = Some(n);
+            } else {
+                break prev;
+            }
+        }
     }
 }
 
