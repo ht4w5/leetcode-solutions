@@ -4,7 +4,15 @@ The fallback when LeetCode ships no `rust` code snippet for the problem: take th
 
 ## Layout
 
-Each problem is its own package: `go/{slug}/{slug}.go` plus `go/{slug}/{slug}_test.go`, package `{slug}` — `slug` is the URL's last path segment with `-` written `_` (the snake_case title when the exercise was pasted). `go/go.mod` (module `leetcode`) sits at `go/`; create it when missing. When the package directory already exists, report it and stop — the problem is already scaffolded.
+Each problem is its own package: `go/{slug}/{slug}.go` plus `go/{slug}/{slug}_test.go`, package `{slug}` — `slug` is the URL's last path segment with `-` written `_` (the snake_case title when the exercise was pasted). `go/go.mod` sits at `go/`; create it when missing:
+
+```go
+module leetcode
+
+go 1.27
+```
+
+When the package directory already exists, report it and stop — the problem is already scaffolded.
 
 ## The file
 
@@ -56,6 +64,19 @@ func fromSliceWithTail(vals []int, tail *ListNode) *ListNode {
 ```
 
 `fromSliceWithTail` reuses the tail node so two lists can share it (LeetCode's intersection judge). Pointer-shaped returns compare by identity: assert the exact node the judge would accept, not just its value. Tree problems: translate the builders in [`helpers.md`](helpers.md) to Go the same way.
+
+When an example needs more than a plain list or tree — LeetCode's `pos` on cycle problems, a shared tail — add a problem-specific builder in the test file, e.g. `fromSliceWithCycle(vals []int, pos int) *ListNode` for cycle problems. A complete test in the repo's assertion idiom:
+
+```go
+func TestExample1(t *testing.T) {
+	defer recoverFail(t)
+	// Input: head = [3,2,0,-4], pos = 1
+	// Output: true
+	if got := hasCycle(fromSliceWithCycle([]int{3, 2, 0, -4}, 1)); got != true {
+		t.Fatalf("hasCycle([3,2,0,-4], pos = 1) = %v, want true", got)
+	}
+}
+```
 
 ## Literal translation
 
