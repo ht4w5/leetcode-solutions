@@ -6,6 +6,7 @@ mod longest_consecutive_sequence;
 mod longest_substring_without_repeating_characters;
 mod maximum_subarray;
 mod merge_intervals;
+mod merge_two_sorted_lists;
 mod minimum_window_substring;
 mod move_zeroes;
 mod palindrome_linked_list;
