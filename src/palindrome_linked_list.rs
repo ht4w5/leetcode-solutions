@@ -18,7 +18,39 @@ struct Solution;
 
 impl Solution {
     pub fn is_palindrome(head: Option<Box<ListNode>>) -> bool {
-        todo!()
+        let mut len = 0usize;
+        let mut ptr = head.as_ref();
+        while let Some(n) = ptr {
+            len += 1;
+            ptr = n.next.as_ref();
+        }
+
+        let mut rest = head;
+        let mut rev: Option<Box<ListNode>> = None;
+        for _ in 0..len / 2 {
+            let mut node = rest.unwrap();
+            rest = node.next;
+            node.next = rev;
+            rev = Some(node);
+        }
+
+        let mut former = rev.as_ref();
+        let mut latter = rest.as_ref();
+        if len % 2 != 0 {
+            latter = latter.unwrap().next.as_ref();
+        }
+
+        for _ in 0..len / 2 {
+            let f = former.unwrap();
+            let l = latter.unwrap();
+            if f.val != l.val {
+                return false;
+            }
+            former = f.next.as_ref();
+            latter = l.next.as_ref();
+        }
+
+        true
     }
 }
 
@@ -41,6 +73,18 @@ mod tests {
         // Input: head = [1,2,2,1]
         // Output: true
         assert_eq!(Solution::is_palindrome(from_vec(&[1, 2, 2, 1])), true);
+    }
+
+    #[test]
+    fn odd_length() {
+        // Middle element is skipped.
+        assert_eq!(Solution::is_palindrome(from_vec(&[1, 2, 3, 2, 1])), true);
+        assert_eq!(Solution::is_palindrome(from_vec(&[1, 2, 3, 4, 1])), false);
+    }
+
+    #[test]
+    fn single_node() {
+        assert_eq!(Solution::is_palindrome(from_vec(&[7])), true);
     }
 
     #[test]
