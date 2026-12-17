@@ -18,10 +18,39 @@ struct Solution;
 
 impl Solution {
     pub fn merge_two_lists(
-        list1: Option<Box<ListNode>>,
-        list2: Option<Box<ListNode>>,
+        mut list1: Option<Box<ListNode>>,
+        mut list2: Option<Box<ListNode>>,
     ) -> Option<Box<ListNode>> {
-        todo!()
+        fn append<'a>(
+            tail: &'a mut Option<Box<ListNode>>,
+            list: &mut Option<Box<ListNode>>,
+        ) -> &'a mut Option<Box<ListNode>> {
+            let mut node = list.take().unwrap();
+            *list = node.next.take();
+            &mut tail.insert(node).next
+        }
+
+        let mut head = None;
+        let mut tail = &mut head;
+
+        while let (Some(n1), Some(n2)) = (list1.as_ref(), list2.as_ref()) {
+            if n1.val < n2.val {
+                tail = append(tail, &mut list1);
+            } else {
+                tail = append(tail, &mut list2);
+            }
+        }
+
+        let rest = if list1.is_some() {
+            &mut list1
+        } else {
+            &mut list2
+        };
+        while rest.is_some() {
+            tail = append(tail, rest);
+        }
+
+        head
     }
 }
 
