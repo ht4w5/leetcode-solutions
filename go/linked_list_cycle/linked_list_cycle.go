@@ -9,5 +9,24 @@ type ListNode struct {
 }
 
 func hasCycle(head *ListNode) bool {
-	panic("not yet implemented")
+	fast := head
+	slow := head
+
+	for {
+		if fast == nil {
+			return false
+		}
+		fast = fast.Next
+		if fast == nil {
+			return false
+		}
+		fast = fast.Next
+		if slow == nil {
+			return false
+		}
+		slow = slow.Next
+		if fast == slow {
+			return true
+		}
+	}
 }
