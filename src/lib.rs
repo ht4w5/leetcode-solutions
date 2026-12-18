@@ -20,7 +20,6 @@ mod set_matrix_zeroes;
 mod sliding_window_maximum;
 mod spiral_matrix;
 mod subarray_sum_equals_k;
-mod swap_nodes_in_pairs;
 mod three_sum;
 mod trapping_rain_water;
 mod two_sum;
