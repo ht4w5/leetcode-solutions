@@ -9,5 +9,44 @@ type ListNode struct {
 }
 
 func reverseKGroup(head *ListNode, k int) *ListNode {
-	panic("not yet implemented")
+	sentinel := &ListNode{Next: head}
+
+	pfx := sentinel
+	for {
+		last, ok := reverse(pfx, k)
+		if !ok {
+			break
+		}
+		pfx = last
+	}
+
+	return sentinel.Next
+}
+
+func reverse(pfx *ListNode, k int) (last *ListNode, ok bool) {
+	// Validate k-group.
+	ptr := pfx
+	for range k {
+		ptr = ptr.Next
+		if ptr == nil {
+			return
+		}
+	}
+	end := ptr
+	sfx := ptr.Next
+
+	ptr = pfx.Next
+	prev := pfx
+	for ptr != sfx {
+		next := ptr.Next
+		ptr.Next = prev
+		prev = ptr
+		ptr = next
+	}
+
+	pfx.Next.Next = sfx
+	last = pfx.Next
+	pfx.Next = end
+	ok = true
+	return
 }
