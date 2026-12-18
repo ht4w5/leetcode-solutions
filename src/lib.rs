@@ -12,7 +12,6 @@ mod minimum_window_substring;
 mod move_zeroes;
 mod palindrome_linked_list;
 mod product_of_array_except_self;
-mod remove_nth_node_from_end_of_list;
 mod reverse_linked_list;
 mod rotate_array;
 mod rotate_image;
