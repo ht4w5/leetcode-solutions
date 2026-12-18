@@ -9,5 +9,28 @@ type ListNode struct {
 }
 
 func swapPairs(head *ListNode) *ListNode {
-	panic("not yet implemented")
+	sentinel := &ListNode{Next: head}
+
+	ptr := sentinel
+	for {
+		first := ptr.Next
+		if first == nil {
+			break
+		}
+		second := first.Next
+		if second == nil {
+			break
+		}
+		third := second.Next
+
+		// Swap.
+		ptr.Next = second
+		first.Next = third
+		second.Next = first
+
+		// Advance.
+		ptr = first
+	}
+
+	return sentinel.Next
 }
