@@ -10,5 +10,32 @@ type Node struct {
 }
 
 func copyRandomList(head *Node) *Node {
-	panic("not yet implemented")
+	newSentinel := &Node{}
+
+	// Map all nodes to new nodes.
+	nodeMap := make(map[*Node]*Node)
+	ptr := head
+	newPtr := newSentinel
+
+	for ptr != nil {
+		newNode := &Node{
+			Val:    ptr.Val,
+			Next:   nil,
+			Random: ptr.Random,
+		}
+		newPtr.Next = newNode
+		nodeMap[ptr] = newNode
+		ptr = ptr.Next
+		newPtr = newPtr.Next
+	}
+
+	newPtr = newSentinel.Next
+	for newPtr != nil {
+		if newPtr.Random != nil {
+			newPtr.Random = nodeMap[newPtr.Random]
+		}
+		newPtr = newPtr.Next
+	}
+
+	return newSentinel.Next
 }
