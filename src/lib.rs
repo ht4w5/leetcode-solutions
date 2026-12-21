@@ -3,7 +3,6 @@ mod container_with_most_water;
 mod find_all_anagrams_in_a_string;
 mod first_missing_positive;
 mod group_anagrams;
-mod invert_binary_tree;
 mod longest_consecutive_sequence;
 mod longest_substring_without_repeating_characters;
 mod maximum_subarray;
