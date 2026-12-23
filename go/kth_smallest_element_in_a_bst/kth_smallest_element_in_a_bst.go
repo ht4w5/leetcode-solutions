@@ -10,5 +10,52 @@ type TreeNode struct {
 }
 
 func kthSmallest(root *TreeNode, k int) int {
-	panic("not yet implemented")
+	var stack []frame
+	idx := 0
+
+	stack = append(stack, frame{
+		node: root,
+	})
+
+	for len(stack) != 0 {
+		top := &stack[len(stack)-1]
+		switch top.lastState {
+		case stateInit:
+			if top.node == nil {
+				stack = stack[:len(stack)-1]
+				continue
+			}
+			top.lastState = stateLeft
+			stack = append(stack, frame{
+				node: top.node.Left,
+			})
+		case stateLeft:
+			idx++
+			if idx == k {
+				return top.node.Val
+			}
+
+			top.lastState = stateRight
+			stack = append(stack, frame{
+				node: top.node.Right,
+			})
+		case stateRight:
+			stack = stack[:len(stack)-1]
+		}
+	}
+
+	panic("unreachable")
 }
+
+type frame struct {
+	lastState state
+	node      *TreeNode
+}
+
+type state uint8
+
+const (
+	stateInit state = iota
+	stateLeft
+	stateRight
+)
