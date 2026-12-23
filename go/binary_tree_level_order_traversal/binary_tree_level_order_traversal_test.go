@@ -71,6 +71,7 @@ func TestExample2(t *testing.T) {
 	}
 }
 
+// Note: this should pass if output == nil.
 func TestExample3(t *testing.T) {
 	defer recoverFail(t)
 	// Input: root = []
