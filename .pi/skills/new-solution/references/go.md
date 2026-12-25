@@ -65,6 +65,18 @@ func fromSliceWithTail(vals []int, tail *ListNode) *ListNode {
 
 `fromSliceWithTail` reuses the tail node so two lists can share it (LeetCode's intersection judge). Pointer-shaped returns compare by identity: assert the exact node the judge would accept, not just its value. Tree problems: translate the builders in [`helpers.md`](helpers.md) to Go the same way.
 
+An empty slice expected output (`[]`) must accept either `nil` or an empty slice — LeetCode accepts both, and `reflect.DeepEqual([]int(nil), []int{})` is false. Assert `len(got) == 0` instead, with a comment above the assertion:
+
+```go
+// Input: root = []
+// Output: []
+root := fromLevelOrder([]*int{})
+// empty output accepts nil or []int{}
+if got := inorderTraversal(root); len(got) != 0 {
+	t.Fatalf("inorderTraversal([]) = %v, want []", got)
+}
+```
+
 When an example needs more than a plain list or tree — LeetCode's `pos` on cycle problems, a shared tail — add a problem-specific builder in the test file, e.g. `fromSliceWithCycle(vals []int, pos int) *ListNode` for cycle problems. A complete test in the repo's assertion idiom:
 
 ```go

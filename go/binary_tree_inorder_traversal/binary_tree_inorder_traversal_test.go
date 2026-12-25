@@ -77,9 +77,9 @@ func TestExample3(t *testing.T) {
 	// Input: root = []
 	// Output: []
 	root := fromLevelOrder([]*int{})
-	want := []int{}
-	if got := inorderTraversal(root); !reflect.DeepEqual(got, want) {
-		t.Fatalf("inorderTraversal([]) = %v, want %v", got, want)
+	// empty output accepts nil or []int{}
+	if got := inorderTraversal(root); len(got) != 0 {
+		t.Fatalf("inorderTraversal([]) = %v, want []", got)
 	}
 }
 
