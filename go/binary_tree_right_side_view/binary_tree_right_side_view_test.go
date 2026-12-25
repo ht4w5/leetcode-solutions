@@ -85,8 +85,8 @@ func TestExample4(t *testing.T) {
 	// Input: root = []
 	// Output: []
 	root := fromLevelOrder([]*int{})
-	want := []int{}
-	if got := rightSideView(root); !reflect.DeepEqual(got, want) {
-		t.Fatalf("rightSideView([]) = %v, want %v", got, want)
+	// empty output accepts nil or []int{}
+	if got := rightSideView(root); len(got) != 0 {
+		t.Fatalf("rightSideView([]) = %v, want []", got)
 	}
 }
