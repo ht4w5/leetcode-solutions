@@ -59,6 +59,12 @@ func TestExample1(t *testing.T) {
 	}
 }
 
+func BenchmarkExample1(b *testing.B) {
+	for b.Loop() {
+		buildTree([]int{3, 9, 20, 15, 7}, []int{9, 3, 15, 20, 7})
+	}
+}
+
 func TestExample2(t *testing.T) {
 	defer recoverFail(t)
 	// Input: preorder = [-1], inorder = [-1]
