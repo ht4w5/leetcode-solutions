@@ -10,5 +10,67 @@ type TreeNode struct {
 }
 
 func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
-	panic("not yet implemented")
+	var stack []frame
+
+	stack = append(stack, frame{node: root})
+
+	var r ret
+	for len(stack) > 0 {
+		top := &stack[len(stack)-1]
+
+		switch top.lastState {
+		case stateInit:
+			if top.node == nil {
+				r = ret{}
+				stack = stack[:len(stack)-1]
+				continue
+			}
+
+			top.lastState = stateLeft
+
+			stack = append(stack, frame{
+				node: top.node.Left,
+			})
+
+		case stateLeft:
+
+			top.lastState = stateRight
+			top.leftRet = r
+
+			stack = append(stack, frame{
+				node: top.node.Right,
+			})
+
+		case stateRight:
+			r.p = r.p || top.leftRet.p || top.node == p
+			r.q = r.q || top.leftRet.q || top.node == q
+
+			if r.p && r.q {
+				return top.node
+			}
+
+			stack = stack[:len(stack)-1]
+		}
+	}
+
+	panic("unreachable")
 }
+
+type ret struct {
+	p bool
+	q bool
+}
+
+type frame struct {
+	node      *TreeNode
+	lastState state
+	leftRet   ret
+}
+
+type state uint8
+
+const (
+	stateInit state = iota
+	stateLeft
+	stateRight
+)
