@@ -10,6 +10,7 @@ mod merge_intervals;
 mod merge_two_sorted_lists;
 mod minimum_window_substring;
 mod move_zeroes;
+mod number_of_islands;
 mod palindrome_linked_list;
 mod product_of_array_except_self;
 mod reverse_linked_list;
