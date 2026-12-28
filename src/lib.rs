@@ -4,6 +4,7 @@ mod course_schedule;
 mod find_all_anagrams_in_a_string;
 mod first_missing_positive;
 mod group_anagrams;
+mod implement_trie_prefix_tree;
 mod longest_consecutive_sequence;
 mod longest_substring_without_repeating_characters;
 mod maximum_subarray;
