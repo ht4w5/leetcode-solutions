@@ -25,6 +25,7 @@ mod set_matrix_zeroes;
 mod sliding_window_maximum;
 mod spiral_matrix;
 mod subarray_sum_equals_k;
+mod subsets;
 mod three_sum;
 mod trapping_rain_water;
 mod two_sum;
