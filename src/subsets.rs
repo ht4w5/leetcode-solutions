@@ -5,7 +5,22 @@ struct Solution;
 
 impl Solution {
     pub fn subsets(nums: Vec<i32>) -> Vec<Vec<i32>> {
-        todo!()
+        let n = nums.len();
+        let ceil = 1u32 << n;
+        let mut set = Vec::with_capacity(n);
+        let mut res = Vec::with_capacity(2usize.pow(n as u32));
+
+        for i in 0..ceil {
+            set.clear();
+            for j in 0..n {
+                if i & (1u32 << j) != 0 {
+                    set.push(nums[j]);
+                }
+            }
+            res.push(set.clone());
+        }
+
+        res
     }
 }
 
