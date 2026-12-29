@@ -14,6 +14,7 @@ mod minimum_window_substring;
 mod move_zeroes;
 mod number_of_islands;
 mod palindrome_linked_list;
+mod permutations;
 mod product_of_array_except_self;
 mod reverse_linked_list;
 mod rotate_array;
