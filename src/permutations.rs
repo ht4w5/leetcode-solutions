@@ -4,8 +4,23 @@
 struct Solution;
 
 impl Solution {
-    pub fn permute(nums: Vec<i32>) -> Vec<Vec<i32>> {
-        todo!()
+    pub fn permute(mut nums: Vec<i32>) -> Vec<Vec<i32>> {
+        fn bt(first: usize, output: &mut Vec<i32>, results: &mut Vec<Vec<i32>>) {
+            let n = output.len();
+            if first == n {
+                results.push(output.clone());
+            }
+
+            for i in first..n {
+                output.swap(first, i);
+                bt(first + 1, output, results);
+                output.swap(first, i);
+            }
+        }
+
+        let mut results = Vec::new();
+        bt(0, &mut nums, &mut results);
+        results
     }
 }
 
