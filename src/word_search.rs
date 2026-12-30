@@ -5,7 +5,70 @@ struct Solution;
 
 impl Solution {
     pub fn exist(board: Vec<Vec<char>>, word: String) -> bool {
-        todo!()
+        fn bt(
+            board: &Vec<Vec<char>>,
+            used: &mut Vec<Vec<bool>>,
+            rem: &[u8],
+            x: usize,
+            y: usize,
+        ) -> bool {
+            assert!(x < board.len() && y < board[0].len());
+            if rem.len() == 0 {
+                return true;
+            }
+            if used[x][y] {
+                return false;
+            }
+            if board[x][y] as u8 != rem[0] {
+                return false;
+            }
+            used[x][y] = true;
+
+            let rem = &rem[1..];
+            if x != 0 {
+                let x = x - 1;
+                if bt(board, used, rem, x, y) {
+                    return true;
+                }
+            }
+            if y != 0 {
+                let y = y - 1;
+                if bt(board, used, rem, x, y) {
+                    return true;
+                }
+            }
+            if x != board.len() - 1 {
+                let x = x + 1;
+                if bt(board, used, rem, x, y) {
+                    return true;
+                }
+            }
+            if y != board[0].len() - 1 {
+                let y = y + 1;
+                if bt(board, used, rem, x, y) {
+                    return true;
+                }
+            }
+
+            used[x][y] = false;
+            false
+        }
+
+        if board.len() == 1 && board[0].len() == 1 {
+            return word.len() == 1 && word.into_bytes()[0] == board[0][0] as u8;
+        }
+
+        let mut used = vec![vec![false; board[0].len()]; board.len()];
+        let rem: Vec<u8> = word.bytes().collect();
+
+        for x in 0..board.len() {
+            for y in 0..board[0].len() {
+                if bt(&board, &mut used, &rem, x, y) {
+                    return true;
+                }
+            }
+        }
+        false
     }
 }
 
