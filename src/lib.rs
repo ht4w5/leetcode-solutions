@@ -32,3 +32,4 @@ mod subsets;
 mod three_sum;
 mod trapping_rain_water;
 mod two_sum;
+mod word_search;
