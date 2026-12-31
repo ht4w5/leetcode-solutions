@@ -5,8 +5,65 @@ struct Solution;
 
 impl Solution {
     pub fn solve_n_queens(n: i32) -> Vec<Vec<String>> {
-        todo!()
+        fn bt(first: usize, sol: &mut Vec<usize>, ret: &mut Vec<Vec<String>>) {
+            if first == sol.len() {
+                if !has_diag(sol) {
+                    ret.push(build_sol(sol));
+                }
+                return;
+            }
+
+            for i in first..sol.len() {
+                sol.swap(i, first);
+                bt(first + 1, sol, ret);
+                sol.swap(i, first);
+            }
+        }
+
+        let mut sol: Vec<usize> = (0..n as usize).collect();
+        let mut ret = Vec::new();
+
+        bt(0, &mut sol, &mut ret);
+        ret
     }
+}
+
+fn has_diag(sol: &[usize]) -> bool {
+    let n = sol.len();
+    let mut main_diag = vec![false; 2 * n - 1];
+    let mut anti_diag = vec![false; 2 * n - 1];
+
+    let main_idx = |x: usize, y: usize| -> usize { n - 1 + y - x };
+    let anti_idx = |x: usize, y: usize| -> usize { x + y };
+
+    for (x, y) in sol.iter().copied().enumerate() {
+        let midx = main_idx(x, y);
+        let aidx = anti_idx(x, y);
+        if main_diag[midx] {
+            return true;
+        }
+        main_diag[midx] = true;
+        if anti_diag[aidx] {
+            return true;
+        }
+        anti_diag[aidx] = true;
+    }
+    false
+}
+
+fn build_sol(sol: &[usize]) -> Vec<String> {
+    let n = sol.len();
+    let mut ret = Vec::with_capacity(n);
+    for i in sol.iter().copied() {
+        ret.push(build_line(n, i));
+    }
+    ret
+}
+
+fn build_line(n: usize, i: usize) -> String {
+    let mut bytes = vec![b'.'; n];
+    bytes[i] = b'Q';
+    String::from_utf8_lossy_owned(bytes)
 }
 
 #[cfg(test)]
