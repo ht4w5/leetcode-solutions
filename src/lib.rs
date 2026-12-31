@@ -15,6 +15,7 @@ mod merge_intervals;
 mod merge_two_sorted_lists;
 mod minimum_window_substring;
 mod move_zeroes;
+mod n_queens;
 mod number_of_islands;
 mod palindrome_linked_list;
 mod palindrome_partitioning;
