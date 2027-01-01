@@ -7,15 +7,15 @@ impl Solution {
     pub fn solve_n_queens(n: i32) -> Vec<Vec<String>> {
         fn bt(first: usize, sol: &mut Vec<usize>, ret: &mut Vec<Vec<String>>) {
             if first == sol.len() {
-                if !has_diag(sol) {
-                    ret.push(build_sol(sol));
-                }
+                ret.push(build_sol(sol));
                 return;
             }
 
             for i in first..sol.len() {
                 sol.swap(i, first);
-                bt(first + 1, sol, ret);
+                if !has_diag(sol, first) {
+                    bt(first + 1, sol, ret);
+                }
                 sol.swap(i, first);
             }
         }
@@ -28,7 +28,7 @@ impl Solution {
     }
 }
 
-fn has_diag(sol: &[usize]) -> bool {
+fn has_diag(sol: &[usize], max_x: usize) -> bool {
     let n = sol.len();
     let mut main_diag = vec![false; 2 * n - 1];
     let mut anti_diag = vec![false; 2 * n - 1];
@@ -37,6 +37,9 @@ fn has_diag(sol: &[usize]) -> bool {
     let anti_idx = |x: usize, y: usize| -> usize { x + y };
 
     for (x, y) in sol.iter().copied().enumerate() {
+        if x > max_x {
+            break;
+        }
         let midx = main_idx(x, y);
         let aidx = anti_idx(x, y);
         if main_diag[midx] {
