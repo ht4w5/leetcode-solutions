@@ -25,6 +25,7 @@ mod reverse_linked_list;
 mod rotate_array;
 mod rotate_image;
 mod rotting_oranges;
+mod search_a_2d_matrix;
 mod search_a_2d_matrix_ii;
 mod search_insert_position;
 mod set_matrix_zeroes;
