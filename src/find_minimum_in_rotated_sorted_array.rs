@@ -5,7 +5,36 @@ struct Solution;
 
 impl Solution {
     pub fn find_min(nums: Vec<i32>) -> i32 {
-        todo!()
+        let offset = 'offset: {
+            if nums.len() > 2 {
+                let mut left = 0usize;
+                let mut right = nums.len();
+
+                while right - left > 2 {
+                    let mid = (left + right) / 2;
+
+                    if nums[left] > nums[mid] {
+                        right = mid + 1;
+                        continue;
+                    }
+
+                    if nums[mid] > nums[right - 1] {
+                        left = mid;
+                        continue;
+                    }
+
+                    break 'offset 0usize;
+                }
+
+                left + 1
+            } else if nums.len() == 2 && nums[0] > nums[1] {
+                1usize
+            } else {
+                0usize
+            }
+        };
+
+        nums[offset]
     }
 }
 
